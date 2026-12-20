@@ -1,0 +1,27 @@
+﻿<!doctype html>
+<html><body style="font-family:system-ui;max-width:680px;margin:2rem auto">
+  <h2>Workspace Notes</h2>
+  <input id="q" placeholder="Search notes..." oninput="load()" />
+  <div id="list"></div>
+  <h3>Add note</h3>
+  <input id="t" placeholder="Title" /><br/><br/>
+  <textarea id="b" placeholder="Body" rows="3" cols="40"></textarea><br/>
+  <button onclick="save()">Save</button>
+  <script>
+    async function load() {
+      const q = encodeURIComponent(document.getElementById('q').value);
+      const rows = await (await fetch('/api/notes?q=' + q)).json();
+      document.getElementById('list').innerHTML = rows.map(r => `<p><b>${r.title}</b>: ${r.body}</p>`).join('');
+    }
+    async function save() {
+      await fetch('/api/notes', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({title: t.value, body: b.value})
+      });
+      t.value = b.value = '';
+      load();
+    }
+    load();
+  </script>
+</body></html>
