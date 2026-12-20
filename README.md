@@ -1,6 +1,1 @@
-﻿# Workspace Notes MCP Server
-
-Python MCP server (STDIO transport) exposing SQLite-backed note tools, a path-checked workspace file reader, and `notes://{id}` resources.
-
-## Run & Inspect
-uv run mcp dev server.py
+﻿# Workspace Notes MCP & Web App`n`nDual-interface workspace notes app backed by a shared SQLite store (`app/store.py`) and path-traversal-checked file reads.`n`n- **MCP Server (`server.py`):** STDIO MCP server for AI agents / MCP Inspector.`n- **Web UI (`app/api.py`):** FastAPI backend + browser UI for human users, packaged with Docker.`n`n## Live Demo`nPending Hugging Face Spaces (Docker SDK) deploy.`n`n## Run Locally`n- Web UI: `uv run uvicorn app.api:app --host 127.0.0.1 --port 7860 --reload` (open `http://127.0.0.1:7860`)`n- MCP Inspector: `uv run mcp dev server.py` (or `npx @modelcontextprotocol/inspector uv run server.py`)`n- Tests: `uv run pytest`
